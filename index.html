@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Coocaa TV uchun pult bilan boshqariladigan Windows 11 uslubidagi desktop">
+<link rel="manifest" href="./manifest.webmanifest"><title>Windows 11 TV Desktop</title>
+<style>
+:root{color-scheme:dark;font-family:Segoe UI,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;color:#fff;background:#101827}button{font:inherit;color:inherit;cursor:pointer}#wall{position:fixed;inset:0;background:radial-gradient(ellipse at 72% 42%,#2475bb 0,#164477 24%,transparent 52%),linear-gradient(135deg,#071326,#102b4c 55%,#08172b)}.orb{position:absolute;width:65vw;height:65vw;max-width:760px;max-height:760px;border-radius:50%;left:42%;top:5%;background:radial-gradient(circle at 35% 35%,#62b9ff99,#1672c555 45%,#0c255b22 70%);filter:blur(12px)}.desktop{position:relative;height:calc(100vh - 76px);padding:24px;display:grid;grid-template-columns:repeat(2,104px);grid-auto-rows:112px;gap:10px;align-content:start}.shortcut{border:2px solid transparent;background:#ffffff0b;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;text-shadow:0 1px 3px #000}.shortcut .emoji{font-size:34px}.shortcut:focus,.shortcut:hover,.shortcut.selected{outline:none;border-color:#b9ddff;background:#ffffff2b}.shortcut span:last-child{font-size:15px}.taskbar{position:fixed;bottom:0;left:0;right:0;height:76px;background:#101a2bdc;backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid #ffffff22;padding:8px 18px}.taskbtn{width:56px;height:54px;border:1px solid transparent;border-radius:13px;background:#ffffff10;font-size:26px}.taskbtn:focus,.taskbtn:hover{outline:none;border-color:#fff;background:#ffffff30}.clock{position:absolute;right:24px;text-align:right;font-size:15px;line-height:1.45}.start{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);width:min(560px,90vw);padding:22px;border:1px solid #ffffff35;border-radius:22px;background:#17263deF;backdrop-filter:blur(24px);box-shadow:0 20px 80px #0008;display:none}.start.open{display:block}.start h2{margin:0 0 16px;font-weight:500}.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.apps button,.window button{padding:14px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff12;text-align:left}.apps button:focus,.window button:focus{outline:2px solid #9bd2ff}.window{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);width:min(720px,90vw);max-height:70vh;overflow:auto;padding:22px;border-radius:18px;border:1px solid #ffffff44;background:#17263df2;box-shadow:0 25px 80px #0009;display:none}.window.open{display:block}.windowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.window h2{font-weight:500;margin:0}.window p{line-height:1.6;color:#d8e7f7}.window .close{padding:8px 14px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hint{position:fixed;left:22px;bottom:92px;color:#d6eaff;font-size:13px;text-shadow:0 1px 4px #000}.search{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:white;font-size:17px;margin:0 0 14px}@media(max-width:600px){.desktop{grid-template-columns:repeat(2,86px);padding:12px}.clock{right:12px;font-size:12px}.taskbar{justify-content:flex-start}.hint{display:none}.apps{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div id="wall"><div class="orb"></div></div>
+<main class="desktop" id="desktop" aria-label="Ish stoli">
+<button class="shortcut" data-open="browser"><span class="emoji">🌐</span><span>Brauzer</span></button>
+<button class="shortcut" data-open="youtube"><span class="emoji">▶️</span><span>YouTube</span></button>
+<button class="shortcut" data-open="files"><span class="emoji">📁</span><span>Fayllar</span></button>
+<button class="shortcut" data-open="settings"><span class="emoji">⚙️</span><span>Sozlamalar</span></button>
+<button class="shortcut" data-open="about"><span class="emoji">💻</span><span>Kompyuter</span></button>
+<button class="shortcut" data-open="help"><span class="emoji">❔</span><span>Yordam</span></button>
+</main>
+<div class="hint">Pult: ↑ ↓ ← → bilan tanlang · OK ochadi · BACK yopadi</div>
+<section class="start" id="start" aria-label="Start menyusi"><h2>Start</h2><input class="search" id="search" placeholder="Ilova yoki sayt qidirish..." aria-label="Qidirish"><div class="apps">
+<button data-open="browser">🌐 Brauzer</button><button data-open="youtube">▶️ YouTube</button><button data-open="files">📁 Fayllar</button><button data-open="settings">⚙️ Sozlamalar</button><button data-open="about">💻 Kompyuter haqida</button><button data-open="help">❔ Yordam</button>
+</div></section>
+<section class="window" id="window" role="dialog" aria-modal="true"><div class="windowhead"><h2 id="wtitle">Oyna</h2><button class="close" id="close">✕ Yopish</button></div><div id="wbody"></div></section>
+<footer class="taskbar"><button class="taskbtn" id="home" aria-label="Start">⊞</button><button class="taskbtn" data-open="browser" aria-label="Brauzer">🌐</button><button class="taskbtn" data-open="youtube" aria-label="YouTube">▶️</button><button class="taskbtn" data-open="files" aria-label="Fayllar">📁</button><button class="taskbtn" data-open="settings" aria-label="Sozlamalar">⚙️</button><div class="clock"><div id="time"></div><div id="date"></div></div></footer>
+<script>
+const $=s=>document.querySelector(s), start=$('#start'), win=$('#window'), title=$('#wtitle'), body=$('#wbody');
+const content={
+browser:['Brauzer','<p>Internetdan foydalanish uchun TV brauzerini oching.</p><button data-url="https://www.google.com">Google ni ochish</button> <button data-url="https://chatgpt.com">ChatGPT ni ochish</button>'],
+youtube:['YouTube','<p>YouTube saytini ochish uchun quyidagi tugmani tanlang.</p><button data-url="https://www.youtube.com/tv">YouTube TV ni ochish</button>'],
+files:['Fayllar','<p>Bu bo‘lim hozircha TV ichidagi fayl menejeri emas. Televizor fayllarini ko‘rish uchun TV ning o‘zidagi ilovadan foydalaning.</p>'],
+settings:['Sozlamalar','<p>TV pulti bilan boshqarish uchun:</p><ul><li>Yo‘nalish tugmalari — tanlash</li><li>OK — ochish</li><li>Back — oynani yopish</li></ul><p>Internet bo‘lmasa, faqat shu sahifaning keshlangan interfeysi ishlaydi.</p>'],
+about:['Windows 11 TV Desktop','<p>Bu haqiqiy Windows operatsion tizimi emas. Bu Coocaa Browser uchun yaratilgan Windows 11 uslubidagi web desktop.</p><p>Asosiy interfeys birinchi marta internetda yuklangach, brauzer Service Worker ni qo‘llasa offline ochilishi mumkin.</p>'],
+help:['Yordam','<p>Start tugmasi: pastdagi ⊞. Pultning yo‘nalish tugmalari bilan elementlarni tanlang, OK bilan oching. Back yoki Escape oynani yopadi.</p>']
+};
+function open(id){const c=content[id];if(!c)return;start.classList.remove('open');title.textContent=c[0];body.innerHTML=c[1];win.classList.add('open');$('#close').focus()}
+function close(){win.classList.remove('open');start.classList.remove('open');$('.shortcut')?.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open);const u=e.target.closest('[data-url]');if(u)location.href=u.dataset.url});
+$('#home').onclick=()=>{start.classList.toggle('open');if(start.classList.contains('open'))$('#search').focus()};
+$('#close').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){close();return}if(e.key==='Enter'&&document.activeElement.classList.contains('shortcut'))open(document.activeElement.dataset.open)});
+function tick(){const d=new Date();$('#time').textContent=d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString('uz-UZ',{weekday:'short',day:'numeric',month:'short'})}tick();setInterval(tick,1000);
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim();if(q)location.href='https://www.google.com/search?q='+encodeURIComponent(q)}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
